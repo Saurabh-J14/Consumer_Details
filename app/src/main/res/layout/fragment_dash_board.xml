@@ -25,24 +25,23 @@
 
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/profile_images"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:layout_gravity="end"
-                android:layout_marginEnd="20dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="16dp"
                 android:src="@drawable/ic_profile"
-                android:tint="@color/white"
-                app:civ_border_color="@color/card_bg"
-                app:civ_border_width="3dp" />
+                app:civ_border_color="#80FFFFFF"
+                app:civ_border_width="2dp" />
 
             <ImageView
                 android:id="@+id/ivBluetooth"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_gravity="end"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_toolbar_icon_badge"
+                android:padding="8dp"
                 android:src="@drawable/ic_ble_notify"
-                app:civ_border_color="@color/card_bg"
-                app:civ_border_width="3dp"
                 app:tint="@color/white" />
 
         </androidx.appcompat.widget.Toolbar>
@@ -98,152 +97,176 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginHorizontal="6dp"
                     android:gravity="center"
                     android:orientation="horizontal"
-                    android:padding="1dp"
                     android:weightSum="3">
 
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/consumerUpdate"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:layout_margin="5dp"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="4dp"
+                        app:strokeWidth="1.5dp"
+                        app:strokeColor="@color/ble_line">
 
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/consumerUpdate"
-                            android:layout_width="100dp"
-                            android:layout_height="100dp"
-                            android:layout_margin="6dp"
-                            app:cardCornerRadius="60dp"
-                            app:cardElevation="8dp"
-                            app:strokeWidth="4dp"
-                            app:strokeColor="@color/card_bg">
-
-                            <LinearLayout
-                                android:id="@+id/complete"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:id="@+id/txtupdate"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text=""
-                                    android:textColor="@color/black"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-
-                        </com.google.android.material.card.MaterialCardView>
-
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:id="@+id/complete"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Total Count"
-                            android:textColor="@color/black"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:gravity="start"
+                            android:orientation="vertical"
+                            android:padding="10dp">
 
-                    </LinearLayout>
+                            <FrameLayout
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:background="@drawable/bg_stat_icon_badge">
 
-                    <LinearLayout
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_stat_total"
+                                    app:tint="@color/primaryBlue" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/txtupdate"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text=""
+                                android:textColor="@color/ble_ink"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Total Count"
+                                android:textColor="@color/ble_ink"
+                                android:textSize="9.5sp"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.02" />
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/totalCounts"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:layout_margin="5dp"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="4dp"
+                        app:strokeWidth="1.5dp"
+                        app:strokeColor="@color/ble_line">
 
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/totalCounts"
-                            android:layout_width="100dp"
-                            android:layout_height="100dp"
-                            android:layout_margin="6dp"
-                            app:cardCornerRadius="60dp"
-                            app:cardElevation="8dp"
-                            app:strokeWidth="4dp"
-                            app:strokeColor="@color/card_bg">
-
-                            <LinearLayout
-                                android:id="@+id/totalcom"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:id="@+id/totalscountss"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text=""
-                                    android:textSize="16sp"
-                                    android:textColor="@color/black"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-
-                        </com.google.android.material.card.MaterialCardView>
-
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:id="@+id/totalcom"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="@string/total_complete"
-                            android:textColor="@color/black"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:gravity="start"
+                            android:orientation="vertical"
+                            android:padding="10dp">
 
-                    </LinearLayout>
+                            <FrameLayout
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:background="@drawable/bg_stat_icon_badge">
 
-                    <LinearLayout
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/total"
+                                    app:tint="@color/primaryBlue" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/totalscountss"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text=""
+                                android:textSize="17sp"
+                                android:textColor="@color/ble_ink"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/total_complete"
+                                android:textColor="@color/ble_ink"
+                                android:textSize="9.5sp"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.02" />
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/totalPending"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:layout_margin="5dp"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="4dp"
+                        app:strokeWidth="1.5dp"
+                        app:strokeColor="@color/ble_line">
 
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/totalPending"
-                            android:layout_width="100dp"
-                            android:layout_height="100dp"
-                            android:layout_margin="6dp"
-                            app:cardCornerRadius="60dp"
-                            app:cardElevation="8dp"
-                            app:strokeWidth="4dp"
-                            app:strokeColor="@color/card_bg">
-
-                            <LinearLayout
-                                android:id="@+id/pending2"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:id="@+id/pendingCount"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text=""
-                                    android:textColor="@color/black"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-
-                        </com.google.android.material.card.MaterialCardView>
-
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:id="@+id/pending2"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Total Pending"
-                            android:textColor="@color/black"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:gravity="start"
+                            android:orientation="vertical"
+                            android:padding="10dp">
 
-                    </LinearLayout>
+                            <FrameLayout
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:background="@drawable/bg_stat_icon_badge">
+
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_stat_clock"
+                                    app:tint="@color/primaryBlue" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/pendingCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text=""
+                                android:textColor="@color/ble_ink"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Total Pending"
+                                android:textColor="@color/ble_ink"
+                                android:textSize="9.5sp"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.02" />
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
 
                 </LinearLayout>
 
@@ -254,8 +277,7 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_marginTop="20dp"
-                android:backgroundTint="@color/white"
-                android:background="@drawable/btn_rounded"
+                android:background="@drawable/bg_ble_card"
                 android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@id/dashBoardLayout"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -273,7 +295,8 @@
         android:layout_marginBottom="50dp"
         android:layout_marginEnd="30dp"
         android:src="@drawable/add"
-        android:tint="@color/white"
+        app:tint="@color/white"
+        app:backgroundTint="@color/pink_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 

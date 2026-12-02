@@ -6,7 +6,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.DropdownActivity">
+    android:background="@color/ble_surface_2"
+    tools:context=".ui.activities.DropdownActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/headerView"
@@ -22,26 +23,13 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/blue_dark"
-            app:title="Utility Net App"
+            app:title="PhiTech"
             app:titleTextColor="@color/white"
-            app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
-
-<!--            <de.hdodenhof.circleimageview.CircleImageView-->
-<!--                android:id="@+id/profile_images"-->
-<!--                android:layout_width="45dp"-->
-<!--                android:layout_height="45dp"-->
-<!--                android:layout_gravity="end"-->
-<!--                android:layout_marginEnd="20dp"-->
-<!--                android:src="@drawable/ic_profile"-->
-<!--                android:tint="@color/white"-->
-<!--                app:civ_border_color="@color/card_bg"-->
-<!--                app:civ_border_width="3dp" />-->
-
-        </androidx.appcompat.widget.Toolbar>
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
-        <com.facebook.shimmer.ShimmerFrameLayout
+    <com.facebook.shimmer.ShimmerFrameLayout
         android:id="@+id/shimmer_view_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -57,17 +45,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-<!--            <include layout="@layout/data_placeholder_layout" />-->
-
-<!--            <include layout="@layout/data_placeholder_layout" />-->
-
-<!--            <include layout="@layout/data_placeholder_layout" />-->
-
-<!--            <include layout="@layout/data_placeholder_layout" />-->
-
-<!--            <include layout="@layout/data_placeholder_layout" />-->
-
-            <include layout="@layout/data_placeholder_layout" />
+            <include layout="@layout/data_dropdown_placeholder" />
         </LinearLayout>
     </com.facebook.shimmer.ShimmerFrameLayout>
 
@@ -75,178 +53,154 @@
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/btnok"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerView">
 
-        <LinearLayout
+        <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:fillViewport="true">
 
-            <ScrollView
+            <LinearLayout
+                android:id="@+id/item_layout"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:fillViewport="true">
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
 
                 <LinearLayout
-                    android:id="@+id/item_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingBottom="8dp">
+                    android:background="@drawable/bg_cust_de"
+                    android:padding="14dp"
+                    android:elevation="2dp">
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <TextView
+                        style="@style/CardEyebrow"
+                        android:text="Feeder Lookup" />
+
+                    <TextView
                         android:id="@+id/textDB"
+                        style="@style/FieldLabel"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginEnd="20dp"
-                        android:layout_marginTop="20dp"
-                        android:text="Substation"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:layout_marginTop="8dp"
+                        android:text="Substation" />
 
                     <AutoCompleteTextView
                         android:id="@+id/substation"
-                        style="@style/tag_spinner_style"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="14dp"
                         android:layout_marginTop="4dp"
-                        android:hint="substation"
+                        android:background="@drawable/bg_ble_surface2_r14"
+                        android:hint="Select substation"
                         android:inputType="textNoSuggestions"
-                        android:popupTheme="@color/white"
-                        android:textSize="12sp"
-                        android:paddingVertical="8dp" />
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="10dp"
+                        style="@style/FieldValue" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <TextView
                         android:id="@+id/textId"
+                        style="@style/FieldLabel"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginEnd="20dp"
-                        android:layout_marginTop="5dp"
-                        android:text="@string/feeder_id"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:layout_marginTop="10dp"
+                        android:text="@string/feeder_id" />
 
                     <AutoCompleteTextView
                         android:id="@+id/feederIdSpin"
-                        style="@style/tag_spinner_style"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="14dp"
                         android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_ble_surface2_r14"
                         android:hint="@string/feeder_id"
                         android:inputType="textNoSuggestions"
-                        android:paddingVertical="8dp"
-                        android:textSize="12sp" />
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="10dp"
+                        style="@style/FieldValue" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <TextView
                         android:id="@+id/textDt"
+                        style="@style/FieldLabel"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginEnd="20dp"
-                        android:layout_marginTop="5dp"
-                        android:text="DT Name"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:layout_marginTop="10dp"
+                        android:text="DT Name" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:layout_marginTop="4dp"
-                        android:layout_marginHorizontal="14dp">
+                        android:gravity="center_vertical">
 
                         <AutoCompleteTextView
                             android:id="@+id/dtname"
-                            style="@style/tag_spinner_style"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
+                            android:background="@drawable/bg_ble_surface2_r14"
                             android:hint="DT Name"
                             android:inputType="textNoSuggestions"
-                            android:textSize="12sp"
-                            android:paddingVertical="8dp" />
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="10dp"
+                            style="@style/FieldValue" />
 
                         <Button
                             android:id="@+id/btnDtAction"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Add"
+                            android:layout_height="42dp"
                             android:layout_marginStart="8dp"
-                            android:backgroundTint="@color/blue"
+                            android:text="Add"
+                            android:backgroundTint="@color/primaryBlue"
+                            app:cornerRadius="10dp"
                             android:textColor="@color/white"
+                            android:textStyle="bold"
                             android:textAllCaps="false"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
                             android:paddingHorizontal="16dp" />
 
                         <Button
                             android:id="@+id/btnDeleteDt"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="42dp"
                             android:layout_marginStart="8dp"
-                            android:text="Delete DT"
+                            android:text="Delete"
                             android:visibility="visible"
-                            android:backgroundTint="@color/red" />
+                            android:backgroundTint="@color/red"
+                            app:cornerRadius="10dp"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:textAllCaps="false"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:paddingHorizontal="14dp" />
 
                     </LinearLayout>
 
-                    <ImageView
-                        android:id="@+id/btnlist"
-                        android:layout_width="39dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end"
-                        android:layout_marginTop="50dp"
-                        android:layout_marginEnd="20dp"
-                        android:src="@drawable/add" />
-
-                    <FrameLayout
-                        android:id="@+id/fragmentContainer"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:visibility="visible" />
-
-
                 </LinearLayout>
-            </ScrollView>
 
-<!--            <androidx.recyclerview.widget.RecyclerView-->
-<!--                android:id="@+id/rvLoaded"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginHorizontal="14dp"-->
-<!--                android:layout_marginTop="8dp"-->
-<!--                android:layout_marginBottom="8dp"-->
-<!--                android:background="@drawable/const_bg"-->
-<!--                android:elevation="3dp"-->
-<!--                tools:itemCount="5" />-->
-        </LinearLayout>
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnlist"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/btn_ble_primary_bg"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:stateListAnimator="@null"
+                    android:drawablePadding="10dp"
+                    android:drawableTint="@color/white"
+                    android:gravity="center"
+                    android:text="View Consumers"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:textAllCaps="false"
+                    android:textColor="@drawable/btn_ble_primary_text" />
+
+            </LinearLayout>
+        </ScrollView>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
-    <!--    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton-->
-<!--        android:id="@+id/btnok"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginEnd="15dp"-->
-<!--        android:layout_marginBottom="100dp"-->
-<!--        android:backgroundTint="@color/blue"-->
-<!--        android:gravity="center"-->
-<!--        android:nestedScrollingEnabled="false"-->
-<!--        android:text="Ok"-->
-<!--        android:textAllCaps="false"-->
-<!--        android:textColor="@color/white"-->
-<!--        android:textSize="14sp"-->
-<!--        app:layout_constraintBottom_toBottomOf="parent"-->
-<!--        app:layout_constraintEnd_toEndOf="parent" />-->
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

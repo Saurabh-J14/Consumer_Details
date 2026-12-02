@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1041811835641",
+    "project_id": "vroomvroom-a0b25",
+    "storage_bucket": "vroomvroom-a0b25.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1041811835641:android:82369782322f53f609f028",
+        "android_client_info": {
+          "package_name": "com.example.feeder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7jnSqij197787fYYCZ3bU4_5o62Rmp_o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

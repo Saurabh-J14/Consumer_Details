@@ -5,22 +5,35 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:padding="8dp">
+    android:minHeight="64dp"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="10dp"
+    android:background="?attr/selectableItemBackground">
 
     <TextView
         android:id="@+id/tvDeviceLabel"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textColor="@color/black"
-        android:textSize="12sp" />
+        android:drawableStart="@drawable/ic_ble_notify"
+        android:drawablePadding="14dp"
+        android:drawableTint="@color/primaryBlue"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:lineSpacingExtra="3dp"
+        android:textColor="@color/ble_ink"
+        android:textSize="13.5sp"
+        android:textStyle="bold" />
 
     <ImageView
         android:id="@+id/ivDisconnect"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/bg_ble_close_circle"
         android:contentDescription="@null"
+        android:padding="5dp"
         android:src="@android:drawable/ic_menu_close_clear_cancel"
-        app:tint="@color/black" />
+        app:tint="@color/ble_danger" />
 
 </LinearLayout>

@@ -26,7 +26,22 @@
     <color name="primaryBlue">#1E88E5</color>
     <color name="primaryLightBlue">#90CAF9</color>
 
-
-
+    <!-- BLE dialog theme tokens (light) -->
+    <color name="ble_surface">#FFFFFF</color>
+    <color name="ble_surface_2">#F4F7FD</color>
+    <color name="ble_ink">#000000</color>
+    <color name="ble_ink_soft">#2C3A4E</color>
+    <color name="ble_line">#475569</color>
+    <color name="ble_tick">#000000</color>
+    <color name="ble_tick_strong">#000000</color>
+    <color name="ble_fan">#4C6E7C96</color>
+    <color name="ble_needle">#0F172A</color>
+    <color name="ble_disabled_bg">#E7ECF6</color>
+    <color name="ble_disabled_ink">#64748B</color>
+    <color name="ble_success">#0FA958</color>
+    <color name="ble_success_dot">#16C468</color>
+    <color name="ble_cyan">#0EA8B8</color>
+    <color name="ble_danger">#D32F2F</color>
+    <color name="ble_scrim">#66000000</color>
 
 </resources>
