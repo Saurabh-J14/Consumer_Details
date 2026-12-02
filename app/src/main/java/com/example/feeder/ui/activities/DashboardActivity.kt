@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.feeder.R
 import com.example.feeder.databinding.ActivityDashboard2Binding
 import com.example.feeder.ui.fragments.DashBoardFragment
+import com.example.feeder.utils.AppUpdateChecker
 
 class DashboardActivity : AppCompatActivity() {
     private val binding: ActivityDashboard2Binding by lazy {
@@ -31,6 +32,11 @@ class DashboardActivity : AppCompatActivity() {
         }
 
     }
+    override fun onResume() {
+        super.onResume()
+        AppUpdateChecker.check(this)
+    }
+
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.logout_menu, menu)
         return true

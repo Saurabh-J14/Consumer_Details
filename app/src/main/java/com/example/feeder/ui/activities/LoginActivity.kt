@@ -12,6 +12,7 @@ import com.example.feeder.data.repositories.AuthRepository
 import com.example.feeder.databinding.ActivityLoginBinding
 import com.example.feeder.data.factory.ViewModelFactory
 import com.example.feeder.data.viewModel.LoginViewModel
+import com.example.feeder.utils.AppUpdateChecker
 import com.example.feeder.utils.CheckInternetConnection
 import com.example.feeder.utils.PrefManager
 import com.google.android.material.snackbar.Snackbar
@@ -40,6 +41,11 @@ class LoginActivity : AppCompatActivity() {
 
         setupClickListeners()
         setupObservers()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        AppUpdateChecker.check(this)
     }
 
     private fun setupClickListeners() {

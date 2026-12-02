@@ -33,15 +33,14 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import java.io.File
 
-/**
- * Checks Firebase Remote Config for app updates and handles in-app APK download & installation.
- */
+
 object AppUpdateChecker {
 
     private const val TAG = "AppUpdateChecker"
     private const val APK_NAME = "PhiTech_App_update.apk"
-    private const val FETCH_TIMEOUT_SECONDS = 5L
-    private const val FALLBACK_TIMEOUT_MS = 6500L
+    private const val FETCH_TIMEOUT_SECONDS = 10L
+    private const val FALLBACK_TIMEOUT_MS = 10500L
+    private const val RECHECK_THROTTLE_MS = 30_000L
 
     private const val KEY_LATEST_VERSION_CODE = "latest_version_code"
     private const val KEY_LATEST_VERSION_NAME = "latest_version_name"
@@ -53,11 +52,9 @@ object AppUpdateChecker {
     private var skippedVersion: Long = 0
     private var downloadId: Long = -1
     private var activeReceiver: BroadcastReceiver? = null
+    private var lastFetchAttemptMs: Long = 0L
 
-    /**
-     * Checks Firebase Remote Config for a newer release and prompts the user when available.
-     * Invokes [onProceed] when no update is required, the update is skipped, or Firebase is not configured.
-     */
+
     @JvmStatic
     @JvmOverloads
     fun check(activity: Activity, onProceed: (() -> Unit)? = null) {
@@ -70,9 +67,16 @@ object AppUpdateChecker {
             return
         }
 
+        val now = System.currentTimeMillis()
+        if (onProceed == null && lastFetchAttemptMs > 0L && (now - lastFetchAttemptMs) < RECHECK_THROTTLE_MS) {
+            return
+        }
+        lastFetchAttemptMs = now
+
         val remoteConfig = FirebaseRemoteConfig.getInstance()
         val configSettings = FirebaseRemoteConfigSettings.Builder()
-            .setMinimumFetchIntervalInSeconds(if (BuildConfig.DEBUG) 0L else 900L)
+
+            .setMinimumFetchIntervalInSeconds(0L)
             .setFetchTimeoutInSeconds(FETCH_TIMEOUT_SECONDS)
             .build()
 
@@ -140,7 +144,10 @@ object AppUpdateChecker {
         val apkUrl = remoteConfig.getString(KEY_APK_URL).trim()
         val forceUpdate = remoteConfig.getBoolean(KEY_FORCE_UPDATE)
 
-        Log.d(TAG, "installed ${BuildConfig.VERSION_CODE}, latest $latestCode")
+        Log.d(
+            TAG,
+            "installed=${BuildConfig.VERSION_CODE} (${BuildConfig.VERSION_NAME}), latest=$latestCode, force=$forceUpdate, hasUrl=${apkUrl.isNotEmpty()}"
+        )
 
         if (latestCode <= BuildConfig.VERSION_CODE || apkUrl.isEmpty()) {
             onProceed?.invoke()
