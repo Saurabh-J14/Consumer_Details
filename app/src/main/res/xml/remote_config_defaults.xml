@@ -2,11 +2,11 @@
 <defaultsMap>
     <entry>
         <key>latest_version_code</key>
-        <value>38</value>
+        <value>39</value>
     </entry>
     <entry>
         <key>latest_version_name</key>
-        <value>4.7</value>
+        <value>4.8</value>
     </entry>
     <entry>
         <key>apk_url</key>
