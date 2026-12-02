@@ -29,7 +29,7 @@ import android.util.Base64
 import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import com.example.feeder.R
-import com.example.feeder.ui.ConsumerDetailsActivity
+import com.example.feeder.ui.activities.ConsumerDetailsActivity
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.UUID

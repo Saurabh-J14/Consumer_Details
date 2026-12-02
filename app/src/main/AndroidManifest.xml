@@ -23,6 +23,7 @@
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="true"
@@ -46,19 +47,16 @@
                 android:resource="@xml/file_paths" />
         </provider>
         <activity
-            android:name=".ui.UpdateActivity"
+            android:name=".ui.activities.DropdownActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.DropdownActivity"
+            android:name=".ui.activities.DashboardActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.DashboardActivity"
+            android:name=".ui.activities.ConsumerDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.ConsumerDetailsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.LoginActivity"
+            android:name=".ui.activities.LoginActivity"
             android:launchMode="singleTop"
             android:exported="true" />
         <service
@@ -68,7 +66,7 @@
             android:stopWithTask="true"
             tools:targetApi="29" />
         <activity
-            android:name=".ui.SplashActivity"
+            android:name=".ui.activities.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

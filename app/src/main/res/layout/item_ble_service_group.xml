@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:padding="8dp"
-    android:gravity="center_vertical">
+    android:gravity="center_vertical"
+    android:minHeight="52dp"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="4dp"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="10dp"
+    android:background="@drawable/bg_ble_surface2_r14">
 
     <TextView
         android:id="@+id/tvServiceTitle"
@@ -12,15 +18,16 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:text="Service: 0x0000"
-        android:textColor="@color/black"
-        android:textSize="12sp"
+        android:textColor="@color/ble_ink"
+        android:textSize="13sp"
         android:textStyle="bold" />
 
     <ImageView
         android:id="@+id/ivServiceToggle"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
         android:contentDescription="@null"
-        android:src="@android:drawable/arrow_down_float" />
+        android:src="@android:drawable/arrow_down_float"
+        app:tint="@color/ble_ink_soft" />
 
 </LinearLayout>

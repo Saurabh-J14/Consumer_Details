@@ -3,25 +3,28 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="8dp"
-    android:paddingStart="20dp">
+    android:minHeight="48dp"
+    android:gravity="center_vertical"
+    android:paddingStart="34dp"
+    android:paddingEnd="14dp"
+    android:paddingVertical="10dp">
 
     <TextView
         android:id="@+id/tvCharTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Char: 0x0000"
-        android:textColor="@color/black"
-        android:textSize="12sp"
+        android:textColor="@color/ble_ink"
+        android:textSize="12.5sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvCharProps"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="3dp"
         android:text="READ  NOTIFY"
-        android:textColor="@color/black"
+        android:textColor="@color/ble_ink_soft"
         android:textSize="11sp" />
 
 </LinearLayout>

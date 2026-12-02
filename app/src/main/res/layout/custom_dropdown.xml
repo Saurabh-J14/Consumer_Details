@@ -5,8 +5,8 @@
     android:layout_height="wrap_content"
     android:ellipsize="end"
     android:maxLines="1"
-    android:paddingHorizontal="4dp"
-    android:paddingVertical="1dp"
-    android:textColor="@color/black"
+    android:paddingHorizontal="3dp"
+    android:paddingVertical="5dp"
+    android:textColor="@color/ble_ink"
     android:textStyle="bold"
-    android:textSize="14sp" />
+    android:textSize="12sp" />

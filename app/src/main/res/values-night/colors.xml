@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BLE dialog theme tokens (dark) -->
+    <color name="ble_surface">#141D33</color>
+    <color name="ble_surface_2">#1B2745</color>
+    <color name="ble_ink">#EDF2FF</color>
+    <color name="ble_ink_soft">#CBD5E1</color>
+    <color name="ble_line">#64748B</color>
+    <color name="ble_tick">#94A3B8</color>
+    <color name="ble_tick_strong">#F1F5F9</color>
+    <color name="ble_fan">#4796A6CC</color>
+    <color name="ble_needle">#F8FAFC</color>
+    <color name="ble_disabled_bg">#1E2A48</color>
+    <color name="ble_disabled_ink">#64748B</color>
+    <color name="ble_success">#2FE07E</color>
+    <color name="ble_success_dot">#39F591</color>
+    <color name="ble_cyan">#38DCEA</color>
+    <color name="ble_danger">#FF6E6E</color>
+    <color name="ble_scrim">#99000000</color>
+</resources>

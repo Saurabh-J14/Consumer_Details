@@ -1,3 +1,5 @@
+package com.example.feeder.data.body
+
 data class ConsumerUpdateBody(
     val ConsumerNumber: String,
     val MeterNumber: String,

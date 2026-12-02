@@ -3,32 +3,37 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@drawable/bg_dialog_white_rounded"
-    android:padding="12dp">
+    android:background="@drawable/bg_ble_card"
+    android:padding="18dp">
 
     <TextView
         android:id="@+id/tvBleServicesTitle"
+        style="@style/CardEyebrow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Readable Characteristics"
-        android:textColor="@color/black"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:textSize="16sp" />
 
     <TextView
         android:id="@+id/tvBleServicesStatus"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_ble_surface2_r14"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="9dp"
         android:text="Status: Select characteristic"
-        android:textColor="@color/black"
-        android:textSize="12sp" />
+        android:textColor="@color/ble_ink_soft"
+        android:textStyle="bold"
+        android:textSize="12.5sp" />
 
     <ExpandableListView
         android:id="@+id/listBleServices"
         android:layout_width="match_parent"
         android:layout_height="320dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
+        android:divider="@color/ble_line"
+        android:dividerHeight="1dp"
         android:groupIndicator="@null"
         android:scrollbars="vertical" />
 

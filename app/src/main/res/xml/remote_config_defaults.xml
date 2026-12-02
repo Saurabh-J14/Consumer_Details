@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<defaultsMap>
+    <entry>
+        <key>latest_version_code</key>
+        <value>38</value>
+    </entry>
+    <entry>
+        <key>latest_version_name</key>
+        <value>4.7</value>
+    </entry>
+    <entry>
+        <key>apk_url</key>
+        <value></value>
+    </entry>
+    <entry>
+        <key>force_update</key>
+        <value>false</value>
+    </entry>
+    <entry>
+        <key>release_notes</key>
+        <value></value>
+    </entry>
+</defaultsMap>
